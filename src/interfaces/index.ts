@@ -8,6 +8,14 @@ export type InputChangeEvent = React.ChangeEvent<
     HTMLInputElement | HTMLTextAreaElement
 >
 
+export type ValidationErrors = Record<string, string[]>
+
+export type ApiError =
+    | { type: "VALIDATION"; errors?: ValidationErrors; message?: string }
+    | { type: "TOO_MANY_REQUESTS"; message: string }
+    | { type: "SERVER_ERROR"; message: string }
+    | { type: "UNKNOWN"; message: string }
+
 export interface InputProps {
     id: string
     label: string
@@ -51,4 +59,9 @@ export interface ApiSuccessResponse<T> {
     data?: T
     token?: string
     message?: string
+}
+
+export interface LaravelValidationResponse {
+    message?: string
+    errors?: ValidationErrors
 }

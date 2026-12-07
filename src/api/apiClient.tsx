@@ -1,17 +1,5 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios"
-
-export type ValidationErrors = Record<string, string[]>
-
-export type ApiError =
-    | { type: "VALIDATION"; errors?: ValidationErrors; message?: string }
-    | { type: "TOO_MANY_REQUESTS"; message: string }
-    | { type: "SERVER_ERROR"; message: string }
-    | { type: "UNKNOWN"; message: string }
-
-interface LaravelValidationResponse {
-    message?: string
-    errors?: ValidationErrors
-}
+import type { ApiError, LaravelValidationResponse } from "../interfaces"
 
 const BASE_URL =
     import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000/api/v1"

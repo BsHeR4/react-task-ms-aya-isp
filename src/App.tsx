@@ -1,11 +1,23 @@
-import { Outlet } from "react-router-dom"
+import { useEffect } from "react"
+import { Outlet, useNavigate } from "react-router-dom"
+
+const TOKEN_KEY = "task-ms-token"
 
 function App() {
-  return (
-    <>
-      <Outlet />
-    </>
+  const navigate = useNavigate()
 
+  useEffect(() => {
+    if (!localStorage.getItem(TOKEN_KEY)) {
+      navigate("/", { replace: true })
+    }
+  }, [navigate])
+
+  return (
+    <div className="h-screen bg-gray-900">
+      <div>
+        <Outlet />
+      </div>
+    </div>
   )
 }
 
