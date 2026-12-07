@@ -1,75 +1,60 @@
-# React + TypeScript + Vite
+# Task Management System — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![React](https://img.shields.io/badge/React-19.3.1-61DAFB?logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-3178C6?logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-8.4.0-646CFF?logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3.5-06B6D4?logo=tailwindcss&logoColor=white) ![React Router](https://img.shields.io/badge/React_Router-7.18.7-CA4245?logo=reactrouter&logoColor=white) ![Axios](https://img.shields.io/badge/Axios-1.22.0-5A29E4?logo=axios&logoColor=white) ![ESLint](https://img.shields.io/badge/ESLint-10.15.0-4B32C3?logo=eslint&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-24.23.0-5FA04E?logo=nodedotjs&logoColor=white) ![Laravel API](https://img.shields.io/badge/Backend-Laravel_REST_API-FF2D20?logo=laravel&logoColor=white)
 
-Currently, two official plugins are available:
+A modern, type-safe frontend application for managing tasks, built with **React**, **TypeScript**, **React Router**, **Tailwind CSS**, and **Axios**, designed to integrate cleanly with a **Laravel REST API**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Key Highlights
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Strict Type Safety**: Centralized domain interfaces, payload contracts, and union types in `interface/index.ts`, with TSDoc annotations across components, services, and routing.
+- **Complete Authentication Lifecycle**: Sign-in (`/`) and registration (`/register`) flows with `localStorage` bearer token persistence, logout handling (`AuthService.logout()`), and route guards via `Auth` and `App` layouts.
+- **Centralized HTTP & Error Normalization**: Axios instance (`apiClient`) with automatic `Authorization: Bearer` header injection and normalized `ApiError` states (`VALIDATION`, `TOO_MANY_REQUESTS`, `SERVER_ERROR`, `UNKNOWN`).
+- **Task CRUD & Workflow States**: Create, view, edit, and delete tasks with support for `pending`, `in_progress`, and `done` statuses.
+- **Responsive Filtering & Pagination**: `400ms` debounced search, status filtering, and metadata-driven pagination (`Pagination`) synced with backend pagination responses.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Architecture Overview
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- `interface/index.ts` — Shared TypeScript interfaces, type aliases, API response contracts, and error unions.
+- `api/apiClient.ts` — Configured Axios client handling authentication headers and standardized error mapping.
+- `services/` — `AuthService` and `TaskService` encapsulating API requests, token lifecycle, and response normalization.
+- `components/` — Reusable UI building blocks (`Form`, `Input`, `Nav`, `Pagination`, `TaskItem`).
+- `pages/` — Route-level views (`SignIn`, `Register`, `ListTasks`, `CreateTask`, `EditTask`, `NotFound`) and layout wrappers (`Auth`, `App`).
+- `routes.tsx` & `main.tsx` — Client-side route definitions, nested route outlets, and application root mounting.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech Stack
 
+- **Core**: React, TypeScript
+- **Routing**: React Router DOM
+- **Styling & UI**: Tailwind CSS, React Icons
+- **Networking**: Axios
+- **Backend**: Laravel (REST API) [Project Repo](https://github.com/BsHeR4/laravel-task-ms-aya-isp)
+
+---
+
+## Getting Started
+
+### 1. Clone the Repository
+```
+git clone https://github.com/BsHeR4/react-task-ms-aya-isp.git
+cd task-ms-react
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+### 2. Install Dependencies
 ```
+npm install
+```
+
+### 3. Start the Development Server
+```
+npm run dev
+```
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
