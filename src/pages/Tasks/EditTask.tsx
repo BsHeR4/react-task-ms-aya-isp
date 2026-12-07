@@ -11,12 +11,23 @@ import type {
     ValidationErrors,
 } from "../../interfaces"
 
+/**
+ * Local state shape holding editable task fields loaded from the API.
+ */
 interface EditTaskFormData {
     title: string
     description: string
     status: TaskStatus
 }
 
+/**
+ * Page component for editing an existing task by route `id`.
+ * Fetches initial task details on mount, renders a pre-populated {@link Form}
+ * with a task status selector, submits updates via {@link TaskService.updateTask},
+ * and displays validation or API errors.
+ *
+ * @returns The rendered edit-task page view.
+ */
 const EditTask = () => {
     const { id } = useParams<{ id: string }>()
     const navigate = useNavigate()
@@ -31,6 +42,12 @@ const EditTask = () => {
     const [updating, setUpdating] = useState<boolean>(false)
     const [errors, setErrors] = useState<ValidationErrors>({})
 
+    /**
+     * Fetches the target task record from {@link TaskService.fetchTask} and
+     * hydrates local form state with fallback defaults.
+     *
+     * @returns A promise that resolves once loading finishes.
+     */
     const loadTask = useCallback(async (): Promise<void> => {
         if (!id) {
             setLoadingData(false)
@@ -52,10 +69,18 @@ const EditTask = () => {
         }
     }, [id])
 
+    // Load initial task data whenever the route `id` changes
     useEffect(() => {
         void loadTask()
     }, [loadTask])
 
+    /**
+     * Sends updated task fields and the selected `status` to {@link TaskService.updateTask},
+     * handles validation or API errors, and navigates back to `/tasks` on success.
+     *
+     * @param formValues - Updated field values emitted by {@link Form}.
+     * @returns A promise that resolves once the update request completes.
+     */
     const handleUpdateTask = async (formValues: FormValues): Promise<void> => {
         if (!id) return
 
@@ -90,6 +115,10 @@ const EditTask = () => {
         }
     }
 
+    /**
+     * Memoized input descriptors passed into {@link Form} so controlled defaults
+     * stay synchronized with loaded task values without unnecessary re-creation.
+     */
     const inputs: InputProps[] = useMemo(
         () => [
             {
@@ -120,6 +149,7 @@ const EditTask = () => {
 
     return (
         <div className="white-spacing h-[calc(100vh-76.8px)]">
+            {/* Breadcrumb and back navigation header */}
             <div className="flex justify-between pb-20 pt-10 font-semibold text-white">
                 <div>
                     <Link to="/tasks">Tasks</Link> / Edit Task
@@ -132,6 +162,7 @@ const EditTask = () => {
                 </Link>
             </div>
 
+            {/* Render first validation error per invalid field returned by the API */}
             {Object.keys(errors).length > 0 && (
                 <ul className="mb-3 mt-4 text-red-400">
                     {Object.entries(errors).map(([key, messages]) => (
@@ -145,6 +176,7 @@ const EditTask = () => {
                 submitTitle={updating ? "Updating ..." : "Update"}
                 dataHandle={handleUpdateTask}
             >
+                {/* Task workflow status selector */}
                 <select
                     id="status"
                     name="status"

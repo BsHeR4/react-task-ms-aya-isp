@@ -1,10 +1,4 @@
-import type { InputProps } from "../interfaces"
-
-export type SignInFieldName = "email" | "password"
-
-export interface SignInInputConfig extends Omit<InputProps, "name"> {
-    name: SignInFieldName
-}
+import type { SignInInputConfig } from "../interfaces"
 
 const inputs: SignInInputConfig[] = [
     {

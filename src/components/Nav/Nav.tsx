@@ -2,10 +2,22 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import AuthService from "../../services/AuthService"
 
+/**
+ * Top navigation bar component displaying the application brand title
+ * and an authenticated logout button with loading state protection.
+ *
+ * @returns The rendered `<nav>` header element.
+ */
 const Nav = () => {
     const navigate = useNavigate()
     const [loggingOut, setLoggingOut] = useState<boolean>(false)
 
+    /**
+     * Triggers user logout via {@link AuthService.logout}, prevents duplicate
+     * submissions while a request is in flight, and redirects to the sign-in route.
+     *
+     * @returns A promise that resolves once the logout flow completes.
+     */
     const handleLogout = async (): Promise<void> => {
         if (loggingOut) return
         setLoggingOut(true)

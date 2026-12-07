@@ -1,18 +1,31 @@
 import { IoMdArrowRoundBack, IoMdArrowRoundForward } from "react-icons/io"
 import type { PaginationProps } from "../../interfaces"
 
+/**
+ * Accessible pagination bar component for navigating paginated datasets.
+ * Renders previous/next controls and numbered page buttons when more than one page exists.
+ *
+ * @param props - Current page index, total page count, page change callback, and optional wrapper classes.
+ * @returns The rendered `<nav>` pagination element, or `null` when `lastPage` is less than or equal to 1.
+ */
 const Pagination = ({
     currentPage,
     lastPage,
     onPageChange,
     className = "",
 }: PaginationProps) => {
+    // Hide pagination controls when there are no additional pages to browse
     if (lastPage <= 1) return null
 
     const pages = Array.from({ length: lastPage }, (_, i) => i + 1)
     const isFirstPage = currentPage <= 1
     const isLastPage = currentPage >= lastPage
 
+    /**
+     * Validates a target page number against boundaries and current state before invoking `onPageChange`.
+     *
+     * @param page - Target 1-based page number requested by the user.
+     */
     const handlePageSelect = (page: number) => {
         if (page < 1 || page > lastPage || page === currentPage) return
         onPageChange(page)
@@ -21,7 +34,7 @@ const Pagination = ({
     return (
         <nav aria-label="Pagination" className={`w-full select-none ${className}`}>
             <ul className="flex w-full items-center justify-between gap-1">
-                {/* Previous */}
+                {/* Previous page button */}
                 <li>
                     <button
                         type="button"
@@ -38,7 +51,7 @@ const Pagination = ({
                     </button>
                 </li>
 
-                {/* Page numbers */}
+                {/* Numbered page buttons */}
                 <li className="flex gap-1">
                     <ul className="flex gap-1">
                         {pages.map((page) => {
@@ -64,7 +77,7 @@ const Pagination = ({
                     </ul>
                 </li>
 
-                {/* Next */}
+                {/* Next page button */}
                 <li>
                     <button
                         type="button"

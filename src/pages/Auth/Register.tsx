@@ -5,12 +5,26 @@ import AuthService, { isApiError } from "../../services/AuthService"
 import inputs from "../../consts/RegisterInputs"
 import type { FormValues, ValidationErrors } from "../../interfaces"
 
+/**
+ * Registration page component that renders the sign-up form, submits new user
+ * credentials via {@link AuthService.register}, and surfaces field validation
+ * or API errors before navigating to `/tasks`.
+ *
+ * @returns The rendered registration view.
+ */
 const Register = () => {
     const navigate = useNavigate()
     const [loading, setLoading] = useState<boolean>(false)
     const [errors, setErrors] = useState<ValidationErrors>({})
 
-    const handleRegister = async (data: FormValues) => {
+    /**
+     * Submits registration form values to the authentication service,
+     * maps normalized API errors into state or alerts, and redirects on success.
+     *
+     * @param data - Submitted registration field values keyed by input name.
+     * @returns A promise that resolves once the registration request finishes.
+     */
+    const handleRegister = async (data: FormValues): Promise<void> => {
         setLoading(true)
         setErrors({})
 
@@ -70,6 +84,7 @@ const Register = () => {
                             </Link>
                         </p>
 
+                        {/* Render first validation message per invalid field returned by the API */}
                         {Object.keys(errors).length > 0 && (
                             <ul className="mt-4 text-center text-red-400">
                                 {Object.entries(errors).map(([key, messages]) => (

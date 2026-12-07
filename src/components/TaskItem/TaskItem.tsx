@@ -3,9 +3,22 @@ import { Link } from "react-router-dom"
 import TaskService from "../../services/TaskService"
 import type { TaskItemProps } from "../../interfaces"
 
+/**
+ * Displays a single task item row with its title, description, status badge,
+ * edit navigation link, and guarded delete action.
+ *
+ * @param props - Task record fields (`id`, `title`, `description`, `status`) and post-deletion callback.
+ * @returns The rendered task list row element.
+ */
 const TaskItem = ({ id, title, description, status, onDelete }: TaskItemProps) => {
     const [deleting, setDeleting] = useState<boolean>(false)
 
+    /**
+     * Deletes the task via {@link TaskService.deleteTask}, prevents concurrent
+     * delete requests while active, and notifies the parent list via `onDelete`.
+     *
+     * @returns A promise that resolves once deletion and parent state sync finish.
+     */
     const handleDelete = async (): Promise<void> => {
         if (deleting) return
         setDeleting(true)
@@ -33,6 +46,7 @@ const TaskItem = ({ id, title, description, status, onDelete }: TaskItemProps) =
             </div>
 
             <div className="flex items-center gap-2">
+                {/* Navigate to the dedicated task editor route */}
                 <Link
                     to={`edit-task/${id}`}
                     className="flex justify-center rounded-md bg-indigo-500 px-3 py-1.5 text-sm/6 font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
@@ -40,6 +54,7 @@ const TaskItem = ({ id, title, description, status, onDelete }: TaskItemProps) =
                     Edit
                 </Link>
 
+                {/* Delete button disabled during in-flight deletion to avoid duplicate calls */}
                 <button
                     type="button"
                     disabled={deleting}

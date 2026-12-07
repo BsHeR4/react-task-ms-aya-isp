@@ -8,43 +8,50 @@ import ListTasks from "./pages/Tasks/ListTasks"
 import CreateTask from "./pages/Tasks/CreateTask"
 import EditTask from "./pages/Tasks/EditTask"
 
+/**
+ * Browser router configuration defining public authentication routes,
+ * protected task management routes, and a catch-all 404 fallback route.
+ */
 const routes = createBrowserRouter([
     {
-        path: '/',
+        // Guest authentication layout and child auth views
+        path: "/",
         element: <Auth />,
         children: [
             {
-                path: '/',
-                element: <SignIn />
+                path: "/",
+                element: <SignIn />,
             },
             {
-                path: '/register',
-                element: <Register />
+                path: "/register",
+                element: <Register />,
             },
-        ]
+        ],
     },
     {
-        path: '/tasks',
+        // Protected tasks workspace shell and nested CRUD pages
+        path: "/tasks",
         element: <App />,
         children: [
             {
-                path: '',
-                element: <ListTasks />
+                path: "",
+                element: <ListTasks />,
             },
             {
-                path: 'create-task',
-                element: <CreateTask />
+                path: "create-task",
+                element: <CreateTask />,
             },
             {
-                path: 'edit-task/:id',
-                element: <EditTask />
+                path: "edit-task/:id",
+                element: <EditTask />,
             },
-        ]
+        ],
     },
     {
-        path: '*',
-        element: <NotFound />
-    }
+        // Catch-all route for unmatched paths
+        path: "*",
+        element: <NotFound />,
+    },
 ])
 
 export default routes
