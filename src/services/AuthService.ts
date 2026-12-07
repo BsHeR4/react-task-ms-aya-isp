@@ -1,5 +1,6 @@
-import apiClient, { type ApiError } from "../api/apiClient"
+import apiClient from "../api/apiClient"
 import type {
+    ApiError,
     ApiSuccessResponse,
     AuthResponseData,
     FormValues,

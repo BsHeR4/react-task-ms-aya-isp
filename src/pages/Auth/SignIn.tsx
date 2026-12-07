@@ -9,10 +9,12 @@ const SignIn = () => {
     const navigate = useNavigate()
     const [loading, setLoading] = useState<boolean>(false)
     const [errors, setErrors] = useState<ValidationErrors>({})
+    const [generalError, setGeneralError] = useState<string | null>(null)
 
     const handleLogin = async (data: FormValues) => {
         setLoading(true)
         setErrors({})
+        setGeneralError(null)
 
         try {
             await AuthService.login(data)
@@ -21,15 +23,13 @@ const SignIn = () => {
             if (isApiError(err)) {
                 if (err.type === "VALIDATION") {
                     setErrors(err.errors ?? {})
-                } else if (err.type === "TOO_MANY_REQUESTS") {
-                    alert(err.message)
                 } else {
-                    alert(err.message)
+                    setGeneralError(err.message)
                 }
             } else if (err instanceof Error) {
-                alert(err.message)
+                setGeneralError(err.message)
             } else {
-                alert("Something went wrong.")
+                setGeneralError("Something went wrong.")
             }
         } finally {
             setLoading(false)
@@ -76,6 +76,9 @@ const SignIn = () => {
                                     <li key={key}>{messages[0]}</li>
                                 ))}
                             </ul>
+                        )}
+                        {generalError && (
+                            <p className="mt-4 text-center text-sm text-red-400">{generalError}</p>
                         )}
                     </div>
                 </>
