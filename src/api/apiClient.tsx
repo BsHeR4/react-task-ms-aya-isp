@@ -47,6 +47,19 @@ apiClient.interceptors.response.use(
 
         switch (status) {
             case 401: {
+                const requestUrl = error.config?.url ?? ""
+                const isLoginRequest = requestUrl.includes("/login")
+                const serverMessage =
+                    (error.response?.data as { message?: string } | undefined)?.message
+
+                if (isLoginRequest) {
+                    const authError: ApiError = {
+                        type: "UNKNOWN",
+                        message: serverMessage || "Invalid email or password.",
+                    }
+                    return Promise.reject(authError)
+                }
+
                 localStorage.removeItem(TOKEN_KEY)
                 if (window.location.pathname !== "/") {
                     window.location.href = "/"
