@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { Outlet, useNavigate } from "react-router-dom"
+import Nav from "./components/Nav/Nav"
 
 const TOKEN_KEY = "task-ms-token"
 
@@ -14,6 +15,7 @@ function App() {
 
   return (
     <div className="h-screen bg-gray-900">
+      <Nav />
       <div>
         <Outlet />
       </div>
